@@ -1,0 +1,205 @@
+:root {
+    --bg-color: #F3E1D3;      
+    --white: #FFFFFF;         
+    --pink: #E8D3C5;          
+    --gold: #D4AF37;          
+    --text-black: #1A1A1A;    
+    --muted-grey: #555555;    
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    font-family: 'Georgia', serif;
+    background-color: var(--bg-color);
+    color: var(--text-black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* СТРУКТУРА ПЕРШОГО ЕКРАНА */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.main-title { 
+    color: var(--text-black); 
+    font-size: 2.2rem; 
+    font-weight: 400; 
+    text-align: center;
+    margin: 0;
+    z-index: 5;
+}
+
+/* БЛОК ЗАМКА */
+.lock-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+    margin-bottom: auto;
+    z-index: 15;
+}
+
+/* ГАЛЕРЕЯ ДЛЯ ВЕЛИКИХ ЕКРАНІВ (ПК) */
+.polaroid-background {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 2; pointer-events: none;
+}
+
+.polaroid-card {
+    position: absolute;
+    background: var(--white);
+    padding: 10px 10px 22px 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    border-radius: 2px;
+    width: 160px; 
+    opacity: 0;
+    pointer-events: auto;
+    transition: transform 0.5s ease, box-shadow 0.3s ease, opacity 0.6s ease;
+}
+
+.polaroid-card.reveal { opacity: 1; }
+.polaroid-card img { width: 100%; height: 140px; object-fit: cover; filter: sepia(0.2) blur(0.5px); }
+.polaroid-caption { font-size: 11px; font-style: italic; text-align: center; color: var(--muted-grey); margin-top: 8px; }
+
+/* Координати для моніторів комп'ютерів */
+.p1  { top: 5%;   left: 3%;   transform: rotate(-10deg); }
+.p2  { top: 38%;  left: 2%;   transform: rotate(8deg); }
+.p3  { top: 70%;  left: 4%;   transform: rotate(-5deg); }
+.p4  { top: 7%;   right: 3%;  transform: rotate(12deg); }
+.p5  { top: 41%;  right: 2%;  transform: rotate(-9deg); }
+.p6  { top: 68%;  right: 4%;  transform: rotate(7deg); }
+.p7  { top: 3%;   left: 22%;  transform: rotate(4deg); }
+.p8  { top: 6%;   right: 22%; transform: rotate(-6deg); }
+.p9  { bottom: 4%; left: 24%;  transform: rotate(-8deg); }
+.p10 { bottom: 5%; right: 24%; transform: rotate(5deg); }
+
+/* ВІДЕО ПЛЕЄР ОВЕРЛЕЙ */
+#video-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(243, 225, 211, 0.95); backdrop-filter: blur(6px); 
+    display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; transition: opacity 0.6s ease;
+}
+.video-window {
+    width: 85%; max-width: 500px; height: 280px; background: #000;
+    border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+#intro-video { width: 100%; height: 100%; object-fit: contain; }
+.click-prompt-sign {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 14px 30px; background: var(--text-black); color: #fff; border: none;
+    font-size: 15px; letter-spacing: 1px; text-transform: uppercase; border-radius: 30px; cursor: pointer; z-index: 30;
+}
+.skip-btn { margin-top: 20px; background: transparent; border: 1px solid var(--text-black); color: var(--text-black); padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: 13px; }
+
+/* ЗАМОЧОК */
+.lock-hint { margin-top: 20px; max-width: 400px; padding: 0 10px; }
+.hint-text { font-size: 1.1rem; font-style: italic; min-height: 45px; line-height: 1.4; margin: 0 0 10px 0; }
+.hint-sub { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #777; }
+.lock-wrapper { cursor: pointer; padding: 10px; margin-bottom: 10px; -webkit-tap-highlight-color: transparent; }
+.css-lock { width: 60px; height: 44px; background: var(--gold); border-radius: 6px; position: relative; box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2); }
+.lock-shackle { width: 42px; height: 38px; border: 5px solid var(--gold); border-bottom: none; border-top-left-radius: 21px; border-top-right-radius: 21px; position: absolute; top: -32px; left: 9px; }
+.lock-keyhole { width: 10px; height: 10px; background: var(--bg-color); border-radius: 50%; position: absolute; top: 14px; left: 25px; }
+.lock-keyhole::after { content: ''; position: absolute; top: 7px; left: 3px; width: 4px; height: 10px; background: var(--bg-color); }
+
+/* МОДАЛКА ПАРОЛЯ */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(243, 225, 211, 0.95); justify-content: center; align-items: center; z-index: 999999; padding: 25px; }
+.modal-content { background: #fff; padding: 35px 20px; border-radius: 20px; border: 1px solid var(--pink); text-align: center; width: 100%; max-width: 340px; }
+.modal h3 { margin: 0 0 20px 0; font-size: 1.15rem; font-weight: 400; }
+.modal input { padding: 12px 20px; border: 1px solid var(--pink); border-radius: 25px; outline: none; font-size: 16px; width: 100%; max-width: 220px; text-align: center; background: var(--bg-color); }
+.modal button { margin-top: 15px; padding: 10px 35px; background: var(--text-black); border: none; border-radius: 25px; color: #fff; font-size: 14px; cursor: pointer; }
+
+/* ДРУГИЙ ЕКРАН: ЗАПРОШЕННЯ */
+.invitation-container { width: 100%; height: 100%; display: block; overflow-y: auto; padding: 40px 20px; background: var(--bg-color); position: fixed; top: 0; left: 0; z-index: 200; }
+.invitation-grid { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 25px; width: 100%; max-width: 1100px; margin: 0 auto; }
+.grid-side-block, .grid-center-block { flex: 1; opacity: 0; transition: transform 0.8s ease, opacity 0.8s ease; }
+#left-card { transform: translateX(-30px); } #center-card { transform: translateY(30px); } #right-card { transform: translateX(30px); }
+.grid-side-block.animate-in, .grid-center-block.animate-in { opacity: 1; transform: translate(0) !important; }
+
+.info-card { background: #fff; padding: 22px; border-radius: 16px; margin-bottom: 15px; border: 1px solid var(--pink); }
+.info-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted-grey); margin-bottom: 5px; font-weight: bold; }
+.date-badge { font-size: 1.6rem; color: var(--text-black); }
+.time-badge { font-size: 1.2rem; color: var(--muted-grey); }
+.restaurant-name { font-size: 1.3rem; }
+.restaurant-detail { font-size: 0.85rem; color: var(--muted-grey); line-height: 1.4; margin: 5px 0 0 0; }
+
+.grid-center-block { text-align: center; }
+.dress-frame { background: #fff; padding: 10px; border-radius: 20px; display: inline-block; border: 1px solid var(--pink); }
+.dress-image { width: 100%; max-width: 240px; height: auto; border-radius: 12px; }
+.dress-caption { font-style: italic; font-size: 0.9rem; color: var(--muted-grey); margin-top: 10px; }
+
+.letter-content { background: #fff; padding: 30px; border-radius: 20px; border-left: 4px solid var(--text-black); border-top: 1px solid var(--pink); border-right: 1px solid var(--pink); border-bottom: 1px solid var(--pink); }
+.letter-title { font-size: 1.5rem; font-weight: 400; margin: 0 0 12px 0; }
+.proposal-text { font-size: 1rem; line-height: 1.5; min-height: 100px; margin: 0; }
+
+/* ==========================================================================
+   МЕДІА-АДАПТИВНІСТЬ (ПОВНЕ ОНОВЛЕННЯ ДЛЯ ТЕЛЕФОНІВ І ПЛАНШЕТІВ)
+   ========================================================================== */
+
+@media (max-width: 850px) {
+    /* Вирівнюємо головну обгортку */
+    .main-wrapper { justify-content: flex-start; gap: 20px; padding: 25px 0; height: 100vh; overflow: hidden; }
+    .main-title { font-size: 1.6rem; width: 100%; padding: 0 15px; }
+
+    /* ПЕРЕФОРМАТУВАННЯ ГАЛЕРЕЇ В ГОРИЗОНТАЛЬНИЙ СКРОЛ-РЯД (СЛАЙДЕР) */
+    .polaroid-background {
+        position: relative;
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100vw;
+        height: 170px;
+        padding: 10px 20px;
+        margin-top: 10px;
+        gap: 15px;
+        z-index: 5;
+        pointer-events: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+    }
+    
+    /* Скидання абсолютних координат ПК для мобілки */
+    .polaroid-card {
+        position: relative !important;
+        top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+        transform: none !important;
+        flex: 0 0 125px; /* Фіксована ширина кожної картки на телефоні */
+        width: 125px !important;
+        height: 150px;
+        padding: 6px 6px 16px 6px !important;
+        scroll-snap-align: start;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    /* Робимо всі картки видимими за замовчуванням у стрічці */
+    .polaroid-card, .p2, .p5, .p7, .p8, .p9, .p10 { display: block !important; opacity: 1 !important; }
+    .polaroid-card img { height: 110px !important; filter: none; }
+    .polaroid-caption { font-size: 9px; margin-top: 4px; }
+
+    /* БЛОК ЗАМКА НА ТЕЛЕФОНІ */
+    .lock-section { margin-top: auto; margin-bottom: auto; padding: 0 20px; }
+    .video-window { height: 200px; width: 90%; }
+    .click-prompt-sign { font-size: 13px; padding: 12px 22px; width: 80%; text-align: center; }
+
+    /* ЕКРАН 2: ВЕРТИКАЛЬНА СТРІЧКА ДЛЯ ТЕЛЕФОНУ */
+    .invitation-container { padding: 25px 15px; }
+    .invitation-grid { flex-direction: column; gap: 25px; }
+    .grid-side-block, .grid-center-block { width: 100%; max-width: 400px; transform: none !important; }
+    .left-block, .info-card { text-align: center; }
+    .letter-content { border-left: 1px solid var(--pink); border-top: 4px solid var(--text-black); text-align: center; padding: 25px 15px; }
+    .dress-image { max-width: 200px; }
+}
+
+@keyframes typewriter-cursor { 50% { opacity: 0; } }

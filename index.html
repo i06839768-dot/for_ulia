@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для моєї коханої</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="video-overlay">
+        <div class="video-window">
+            <video id="intro-video" playsinline muted loop webkit-playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <button id="click-prompt" class="click-prompt-sign">Тицьни</button>
+        </div>
+
+    <div id="lock-screen" class="main-wrapper">
+        <h1 class="main-title">Сайт для моєї любимої</h1>
+
+        <div class="polaroid-background">
+        <div class="polaroid-card p1">
+            <img src="cute2.jpg" alt="Момент 1">
+            <div class="polaroid-caption">Наш теплий день...</div>
+        </div>
+        <div class="polaroid-card p2">
+            <img src="best1.jpg" alt="Момент 2">
+            <div class="polaroid-caption">Твоя усмішка</div>
+        </div>
+        <div class="polaroid-card p3">
+            <img src="cute.jpg" alt="Момент 3">
+            <div class="polaroid-caption">Разом тепліше</div>
+        </div>
+        <div class="polaroid-card p4">
+            <img src="chill1.jpg" alt="Момент 4">
+            <div class="polaroid-caption">Найкраща мить</div>
+        </div>
+        <div class="polaroid-card p5">
+            <img src="kiss1.jpg" alt="Момент 5">
+            <div class="polaroid-caption">Моє серце тут</div>
+        </div>
+        <div class="polaroid-card p6">
+            <img src="happy.jpg" alt="Момент 6">
+            <div class="polaroid-caption">Щасливі ми</div>
+        </div>
+        <div class="polaroid-card p7">
+            <img src="kiss2.jpg" alt="Момент 7">
+            <div class="polaroid-caption">Неймовірний вечір</div>
+        </div>
+        <div class="polaroid-card p8">
+            <img src="my1.jpg" alt="Момент 8">
+            <div class="polaroid-caption">Твої очі</div>
+        </div>
+        <div class="polaroid-card p9">
+            <img src="luty.jpg" alt="Момент 9">
+            <div class="polaroid-caption">Пам'ятаєш це?</div>
+        </div>
+        <div class="polaroid-card p10">
+            <img src="kiss3.jpg" alt="Момент 10">
+            <div class="polaroid-caption">Назавжди поруч</div>
+        </div>
+    </div>
+
+        <div class="lock-section">
+            <div class="lock-wrapper" onclick="openModal(event)">
+                <div class="css-lock">
+                    <div class="lock-shackle"></div>
+                    <div class="lock-body"><div class="lock-keyhole"></div></div>
+                </div>
+            </div>
+
+            <div class="lock-hint">
+                <p class="hint-text" id="typewriter-lock"></p>
+                <span class="hint-sub" id="sub-hint" style="opacity: 0; transition: opacity 1s;">Натисни на замочок, щоб підібрати код</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="password-modal" class="modal">
+        <div class="modal-content">
+            <h3>Введи те , що я тобі віддам в дату нашої зустрічі</h3>
+            <input type="password" id="password-input" placeholder="Пароль...">
+            <br>
+            <button onclick="checkPassword()">Тицяй</button>
+        </div>
+    </div>
+
+    <div id="invitation-screen" class="invitation-container" style="display: none;">
+        <div class="invitation-grid">
+            <div class="grid-side-block left-block" id="left-card">
+                <div class="info-card">
+                    <span class="info-label">Коли</span>
+                    <div class="date-badge">02.08.2026</div>
+                    <div class="time-badge">19:00</div>
+                </div>
+                <div class="info-card">
+                    <span class="info-label">Де</span>
+                    <div class="restaurant-name">Назва закладу</div>
+                    <p class="restaurant-detail">Тут примітка про місце зустрічі або дрес-код</p>
+                </div>
+            </div>
+
+            <div class="grid-center-block" id="center-card">
+                <div class="dress-frame">
+                    <img src="dress.jpg" alt="Сукня для тебе" class="dress-image">
+                </div>
+                <p class="dress-caption">Чекаю на тебе...</p>
+            </div>
+
+            <div class="grid-side-block right-block" id="right-card">
+                <div class="letter-content">
+                    <h2 class="letter-title">Запрошення</h2>
+                    <p class="proposal-text" id="typewriter-proposal"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
